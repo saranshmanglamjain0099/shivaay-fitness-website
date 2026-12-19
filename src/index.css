@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+
+  /* Deep coastal night — near-black with a sea-water undertone */
+  --color-abyss: #070A0C;
+  --color-night: #0A0E10;
+  --color-deep: #10161A;
+  --color-panel: #141B1F;
+  --color-foam: #F2F5F4;
+  --color-mist: #A9B6BA;
+  --color-tide: #7FA7B3;
+  /* Signature energy accent */
+  --color-volt: #D4FF3F;
+  --color-volt-deep: #B8E01F;
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-foam);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-abyss);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 3px;
+  }
+}
+
+/* Registered so glass tint can animate smoothly */
+@property --lg-alpha {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.07;
+}
+
+@layer components {
+/* Condensed athletic display type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------
+   APPLE-STYLE LIQUID GLASS
+   Layers: tinted translucent body + backdrop blur/saturation,
+   a gradient rim (::before), a pointer-tracked specular (::after),
+   and inset shadows that fake the thickness/lensing of real glass.
+------------------------------------------------------------------- */
+.lg {
+  --lg-tint: 255 255 255;
+  --lg-alpha: 0.07;
+  --lg-blur: 16px;
+  --lg-rim: 0.55;
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0) 55%),
+    rgb(var(--lg-tint) / var(--lg-alpha));
+  backdrop-filter: blur(var(--lg-blur)) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(185%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.45),
+    inset 0 -1px 1px rgb(255 255 255 / 0.10),
+    inset 0 0 18px rgb(255 255 255 / 0.06),
+    0 10px 30px -12px rgb(0 0 0 / 0.65);
+}
+
+/* Refractive rim light: bright top-left and bottom-right edges */
+.lg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / var(--lg-rim)) 0%,
+    rgb(255 255 255 / 0.08) 32%,
+    rgb(255 255 255 / 0) 55%,
+    rgb(255 255 255 / 0.28) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Specular highlight that follows the pointer */
+.lg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    140px circle at var(--mx) var(--my),
+    rgb(255 255 255 / 0.30),
+    rgb(255 255 255 / 0) 65%
+  );
+  opacity: 0.45;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lg > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Interactive glass controls get a fluid, spring-like response */
+.lg-interactive {
+  cursor: pointer;
+  transition:
+    transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    --lg-alpha 300ms ease,
+    box-shadow 300ms ease;
+  will-change: transform;
+}
+.lg-interactive:hover {
+  transform: scale(1.025);
+}
+.lg-interactive:hover::after {
+  opacity: 1;
+}
+.lg-interactive:active {
+  transform: scale(0.965);
+  transition-duration: 120ms;
+}
+
+/* Volt-tinted glass — primary call to action */
+.lg-volt {
+  --lg-tint: 212 255 63;
+  --lg-alpha: 0.88;
+  --lg-rim: 0.85;
+  color: var(--color-abyss);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.85),
+    inset 0 -2px 4px rgb(80 110 0 / 0.35),
+    inset 0 0 14px rgb(255 255 255 / 0.25),
+    0 12px 32px -10px rgb(212 255 63 / 0.45);
+}
+.lg-volt:hover {
+  --lg-alpha: 0.96;
+}
+
+/* Clear glass — secondary actions */
+.lg-clear {
+  color: var(--color-foam);
+}
+.lg-clear:hover {
+  --lg-alpha: 0.13;
+}
+
+/* Smoked glass — large surfaces like nav bar, plinths and forms */
+.lg-smoke {
+  --lg-tint: 16 24 28;
+  --lg-alpha: 0.55;
+  --lg-blur: 22px;
+  --lg-rim: 0.35;
+}
+
+/* Accessibility fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .lg {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    --lg-alpha: 1;
+  }
+  .lg-clear,
+  .lg-smoke {
+    --lg-tint: 28 36 40;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-interactive,
+  .lg-interactive:hover,
+  .lg-interactive:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Image treatment inspired by monochrome athletic editorials */
+.mono {
+  filter: grayscale(1) contrast(1.08) brightness(0.92);
+  transition: filter 700ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .mono,
+.group:focus-within .mono {
+  filter: grayscale(0) contrast(1.02) brightness(1);
+  transform: scale(1.04);
+}
+
+/* Emblem plinth light sweep */
+@keyframes horizonSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
+}
+.logo-sheen {
+  animation: horizonSweep 4.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-sheen { animation: none; opacity: 0; }
+}
+
+}
+
+/* Custom inverted circular cursor (root stacking context, desktop fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.inverted-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 70px;
+  margin-left: -35px;
+  margin-top: -35px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: opacity 180ms ease;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .inverted-cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inverted-cursor {
+    transition: none;
+  }
+}

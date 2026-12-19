@@ -1,0 +1,251 @@
+import type { GymProfile } from '../gym.types';
+
+export const legacyFitness: GymProfile = {
+  slug: 'legacy-fitness',
+  name: 'Legacy Fitness',
+  tagline: 'Where Fitness Meets Legacy — Luxury Gym, MMA, Zumba, Yoga & Personal Training in Sector 3, Faridabad',
+  city: 'Faridabad',
+  shortLocation: 'Sector 3, Faridabad, Haryana',
+  fullAddress: 'Legacy Fitness, Sector 3, Faridabad, Haryana (Plus Code: 88XH+6R Faridabad, Haryana)',
+  phoneDisplay: '09289643626',
+  phoneHref: 'tel:+919289643626',
+  whatsappHref:
+    'https://wa.me/919289643626?text=Hi%20Legacy%20Fitness%2C%20I%20would%20like%20to%20know%20about%20membership%20plans%2C%20MMA%2C%20Zumba%2C%20Yoga%2C%20and%20book%20a%20free%20trial.',
+  googleMapsUrl: 'https://maps.app.goo.gl/n7ndx5ZCJf6XX9nL6',
+  googleShareUrl: 'https://maps.app.goo.gl/n7ndx5ZCJf6XX9nL6',
+  openingHours: 'Morning & Evening Sessions • Daily',
+  logo: {
+    transparentUrl: '/clients/legacy-fitness/logo-transparent.png',
+    markUrl: '/clients/legacy-fitness/logo-mark.png',
+    alt: 'Legacy Fitness 3D metallic gold LF crest logo',
+    rimColor: '#D4FF3F',
+  },
+  seo: {
+    title: 'Legacy Fitness Sector 3 Faridabad | Luxury Gym, MMA, Zumba, Yoga & Personal Training',
+    description:
+      'Legacy Fitness in Sector 3, Faridabad, Haryana (88XH+6R). Where Fitness Meets Legacy — Luxury Gym, MMA, Kickboxing, CrossFit, Zumba, Yoga, Aerobics, HIIT & 1-on-1 Personal Training. Call 09289643626.',
+    keywords:
+      'Legacy Fitness Faridabad, luxury gym Sector 3 Faridabad, MMA gym Faridabad, personal training Faridabad, Zumba classes Sector 3 Faridabad, Yoga studio Faridabad, CrossFit Kickboxing HIIT Faridabad',
+  },
+  hero: {
+    tag: 'Where Fitness Meets Legacy • Sector 3, Faridabad',
+    headlineAccent: 'Where Fitness',
+    headlineMain: 'Meets Legacy',
+    description:
+      'Sector 3 Faridabad’s luxury gym and combat conditioning destination—built by @souravsolankii, @ain_fitness & @gulshanvaishnav001. Luxury strength floor, MMA, Zumba, Yoga, CrossFit, and 1-on-1 Personal Training.',
+    image: '/clients/legacy-fitness/hero-luxury.jpg',
+    cardPrimaryValue: '6+ Zones',
+    cardPrimaryLabel: 'Luxury gym, MMA, Yoga, Zumba, CrossFit & HIIT',
+    cardSecondaryText: 'Sector 3, Faridabad • Call 09289643626 for a free trial',
+  },
+  marqueeTop: [
+    'LEGACY FITNESS FARIDABAD',
+    'WHERE FITNESS MEETS LEGACY',
+    'LUXURY GYM • MMA • PERSONAL TRAINING',
+    'ZUMBA • YOGA • CROSSFIT • KICKBOXING • HIIT',
+    'SECTOR 3, FARIDABAD',
+    'CALL 09289643626',
+  ],
+  marqueeFooter: [
+    'LEGACY FITNESS',
+    'SECTOR 3 FARIDABAD',
+    'LUXURY GYM',
+    'MMA',
+    'ZUMBA & YOGA',
+    'PERSONAL TRAINING',
+  ],
+  about: {
+    tag: 'About Legacy Fitness',
+    headlineAccent: 'Create your own',
+    headlineMain: 'legacy through fitness',
+    body: 'Located in Sector 3, Faridabad (88XH+6R) and built by @souravsolankii, @ain_fitness, and @gulshanvaishnav001, Legacy Fitness pairs a modern luxury strength floor with dedicated MMA & kickboxing bags, sunset-mural Yoga sessions, high-energy Zumba, CrossFit, and personal training.',
+    image: '/clients/legacy-fitness/facade-night.jpg',
+    imageAlt: 'Legacy Fitness illuminated Sector 3 Faridabad exterior featuring Zumba, Yoga, CrossFit, Kickboxing, Aerobics & HIIT',
+    imageCaption: 'Legacy Fitness — Sector 3, Faridabad, Haryana (88XH+6R)',
+    stats: [
+      { label: 'Core Disciplines', value: 6, suffix: '+', highlight: true },
+      { label: 'Founding Coaches', value: 3, suffix: '' },
+      { label: 'Luxury Zones', value: 4, suffix: '+' },
+      { label: 'Daily Batches', value: 2, suffix: ' Shifts' },
+    ],
+  },
+  services: [
+    {
+      title: 'Luxury gym & MMA',
+      body: 'Commercial strength machines, hanging MMA heavy bags, heavy dumbbells, and guided hypertrophy & personal training.',
+      image: '/clients/legacy-fitness/mma-arena.jpg',
+      alt: 'Standing strength machine and MMA heavy bag arena at Legacy Fitness Sector 3 Faridabad',
+    },
+    {
+      title: 'Zumba & group cardio',
+      body: 'High-energy Zumba, Aerobics, CrossFit, and HIIT sessions under vibrant studio lighting with motivating coaches.',
+      image: '/clients/legacy-fitness/zumba-studio.jpg',
+      alt: 'Group Zumba class in action at Legacy Fitness Faridabad',
+    },
+    {
+      title: 'Yoga & mindful balance',
+      body: 'Restorative and power Yoga flows in our calm sunset-mural wellness studio for flexibility, breath, and recovery.',
+      image: '/clients/legacy-fitness/yoga-studio.jpg',
+      alt: 'Group Yoga warrior pose session at Legacy Fitness Faridabad',
+    },
+  ],
+  gallery: {
+    tag: 'Inside Legacy Fitness',
+    headlineAccent: 'Experience every zone',
+    headlineMain: 'in interactive 3D',
+    description:
+      'Scroll, drag, or tap the Liquid Glass controls to flip through our Sector 3 Faridabad luxury gym floor, strength exercise zone, Zumba studio, and Yoga hall.',
+    cards: [
+      {
+        id: 'lf-neon-floor',
+        title: 'Neon-Lit Strength Floor',
+        zone: 'Strength Floor',
+        caption: 'Geometric LED ceiling strips and commercial WG plate-loaded machines',
+        image: '/clients/legacy-fitness/strength-machines.jpg',
+      },
+      {
+        id: 'lf-mma-arena',
+        title: 'Standing Strength & MMA Arena',
+        zone: 'Gym & MMA',
+        caption: 'Sculptural LF ceiling crest, commercial cable towers & hanging MMA bags',
+        image: '/clients/legacy-fitness/mma-arena.jpg',
+      },
+      {
+        id: 'lf-freeweights',
+        title: 'Free-Weight & Dumbbell Bay',
+        zone: 'Free Weights',
+        caption: 'Two-tier dumbbell racks, backlit mirrors, and incline press benches',
+        image: '/clients/legacy-fitness/free-weights.jpg',
+      },
+      {
+        id: 'lf-zumba',
+        title: 'High-Energy Zumba Studio',
+        zone: 'Zumba',
+        caption: 'Electric group choreography, Aerobics, and HIIT sessions',
+        image: '/clients/legacy-fitness/zumba-studio.jpg',
+      },
+      {
+        id: 'lf-yoga',
+        title: 'Sunset-Mural Yoga Hall',
+        zone: 'Yoga',
+        caption: 'Calm mobility, flexibility, posture, and guided breathwork',
+        image: '/clients/legacy-fitness/yoga-studio.jpg',
+      },
+    ],
+  },
+  equipment: {
+    tag: 'Luxury Floor & Studios',
+    headlineMain: 'Luxury gym, MMA,',
+    headlineAccent: 'Zumba & Yoga.',
+    description:
+      'Every training style under one Sector 3 Faridabad roof—commercial strength machines, MMA & kickboxing conditioning, Zumba, Yoga, CrossFit, Aerobics, HIIT, and dedicated personal training.',
+    image: '/clients/legacy-fitness/strength-machines.jpg',
+    imageAlt: 'Legacy Fitness neon-lit commercial strength equipment floor in Sector 3 Faridabad',
+    specs: [
+      { value: 'MMA', label: 'Combat conditioning, heavy bags & kickboxing' },
+      { value: 'Zumba', label: 'Group Zumba, Aerobics, CrossFit & HIIT' },
+      { value: 'Yoga', label: 'Dedicated sunset-mural Yoga & mobility studio' },
+      { value: 'Sec 3', label: 'Faridabad’s luxury strength & personal training hub' },
+    ],
+  },
+  team: {
+    tag: 'Built by Passion',
+    headlineAccent: 'Founded & led by',
+    headlineMain: 'dedicated athletes',
+    description:
+      'Built by @souravsolankii, @ain_fitness, and @gulshanvaishnav001—bringing luxury training standards, MMA discipline, group fitness energy, and personal coaching to Sector 3, Faridabad.',
+    coaches: [
+      {
+        name: 'Strength & Exercise',
+        role: 'Luxury Gym & PT',
+        focus: 'Hypertrophy, body recomposition, 1-on-1 personal training',
+        image: '/clients/legacy-fitness/exercise-lat.jpg',
+        position: 'object-center',
+      },
+      {
+        name: 'Zumba & HIIT',
+        role: 'Group Conditioning',
+        focus: 'Zumba choreography, Aerobics, fat loss & stamina',
+        image: '/clients/legacy-fitness/zumba-studio.jpg',
+        position: 'object-top',
+      },
+      {
+        name: 'Yoga & Mobility',
+        role: 'Mindful Movement',
+        focus: 'Power Yoga, flexibility, core control & recovery',
+        image: '/clients/legacy-fitness/yoga-studio.jpg',
+        position: 'object-center',
+      },
+    ],
+  },
+  sessions: {
+    tag: 'Programs & Sessions',
+    headlineAccent: 'Choose your track',
+    headlineMain: 'call for membership plans',
+    note: 'Flexible morning, evening, MMA, Zumba, Yoga, and personal training options in Sector 3, Faridabad. Call 09289643626 for current plans and a free trial.',
+    plans: [
+      {
+        name: 'Luxury Gym & MMA',
+        badge: 'Signature',
+        timing: 'Morning & Evening Batches',
+        note: 'Full strength floor, cardio, MMA bags & CrossFit conditioning',
+        features: [
+          'Full luxury strength & free-weight floor access',
+          'MMA, kickboxing & CrossFit conditioning zones',
+          'Commercial cardio & guided floor support',
+          'Prime Sector 3, Faridabad location',
+        ],
+        featured: true,
+      },
+      {
+        name: 'Zumba, Yoga & HIIT',
+        timing: 'Daily Studio Batches',
+        note: 'High-energy Zumba, Aerobics, HIIT & restorative Yoga',
+        features: [
+          'Dedicated neon-lit Zumba & Aerobics studio',
+          'Calm sunset-mural Yoga & flexibility classes',
+          'Fat-loss HIIT & motivating group atmosphere',
+          'Suitable for beginners to advanced members',
+        ],
+        featured: false,
+      },
+      {
+        name: 'Personal Training',
+        timing: 'Flexible 1-on-1 Slots',
+        note: 'Dedicated coach tailored 100% to your transformation',
+        features: [
+          'Custom workout & progression roadmap',
+          'Rep-by-rep form coaching & spotting',
+          'Practical nutrition & recovery guidance',
+          'Direct mentorship from the Legacy Fitness team',
+        ],
+        featured: false,
+      },
+    ],
+  },
+  booking: {
+    tag: 'Book a Free Trial Visit',
+    headlineAccent: 'Visit Legacy Fitness',
+    headlineMain: 'in Sector 3 Faridabad',
+    description:
+      'Step onto our luxury gym, MMA, Zumba, and Yoga floors in Sector 3, Faridabad (88XH+6R), or call 09289643626 directly for membership options and trial timings.',
+    perks: [
+      'Experience Luxury Gym, MMA, Zumba, Yoga, CrossFit & HIIT in one facility',
+      'Built by @souravsolankii, @ain_fitness & @gulshanvaishnav001 in Sector 3, Faridabad',
+      'Call 09289643626 directly for current membership plans & free trial slots',
+    ],
+    sessionFocuses: [
+      'Luxury Gym & Strength Trial',
+      'MMA & Kickboxing Inquiry',
+      'Zumba & Aerobics Batch',
+      'Yoga & Flexibility Studio',
+      '1-on-1 Personal Training',
+    ],
+    timeWindows: [
+      'Morning Batch',
+      'Mid-Day / Flex Slot',
+      'Evening Batch',
+    ],
+    placeholderName: 'Your full name',
+  },
+};
