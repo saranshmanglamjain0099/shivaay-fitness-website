@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { CheckCircle2, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { GymProfile } from '../config/gym.types';
+import { buildTrialWhatsAppUrl } from '../lib/whatsapp';
 import { GlassButton, GlassTag } from './GlassButton';
 import { useReveal } from '../lib/motion';
 
@@ -15,13 +16,17 @@ export function TrialBookingSection({ gym }: TrialBookingSectionProps) {
   const [focus, setFocus] = useState(gym.booking.sessionFocuses[0]);
   const [timeWindow, setTimeWindow] = useState(gym.booking.timeWindows[0]);
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   useReveal(root);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!name.trim() || !contact.trim()) return;
+    const url = buildTrialWhatsAppUrl(gym, { name, contact, focus, timeWindow });
+    setWhatsappUrl(url);
     setSubmitted(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -85,16 +90,26 @@ export function TrialBookingSection({ gym }: TrialBookingSectionProps) {
                     Free trial requested
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">
-                    Thank you, {name}. We noted your{' '}
-                    <span className="font-semibold text-foam">{timeWindow}</span> preference for{' '}
-                    <span className="font-semibold text-foam">{focus}</span>. For instant confirmation, call{' '}
+                    Thank you, {name}. Your{' '}
+                    <span className="font-semibold text-foam">{timeWindow}</span> trial request for{' '}
+                    <span className="font-semibold text-foam">{focus}</span> is ready on WhatsApp. Tap below if WhatsApp didn&apos;t open automatically, or call{' '}
                     <a href={gym.phoneHref} className="font-semibold text-volt underline">
                       {gym.phoneDisplay}
                     </a>
                     .
                   </p>
                   <div className="mt-8 flex flex-wrap justify-center gap-3">
-                    <GlassButton variant="volt" size="sm" href={gym.phoneHref}>
+                    <GlassButton
+                      variant="volt"
+                      size="sm"
+                      href={whatsappUrl || gym.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Send on WhatsApp
+                    </GlassButton>
+                    <GlassButton variant="clear" size="sm" href={gym.phoneHref}>
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       Call {gym.phoneDisplay}
                     </GlassButton>

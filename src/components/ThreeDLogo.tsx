@@ -115,8 +115,8 @@ export function ThreeDLogo({
     const scene = new THREE.Scene();
 
     const getSize = () => ({
-      w: Math.max(host.clientWidth, 260),
-      h: Math.max(host.clientHeight, 170),
+      w: Math.max(host.clientWidth || 300, 1),
+      h: Math.max(host.clientHeight || 220, 1),
     });
 
     const { w, h } = getSize();
@@ -129,7 +129,10 @@ export function ThreeDLogo({
       powerPreference: 'high-performance',
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.24;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -170,14 +173,14 @@ export function ThreeDLogo({
       const next = getSize();
       camera.aspect = next.w / next.h;
       camera.updateProjectionMatrix();
-      renderer.setSize(next.w, next.h);
+      renderer.setSize(next.w, next.h, false);
 
       const vFovRad = THREE.MathUtils.degToRad(camera.fov);
       const tanHalfV = Math.tan(vFovRad / 2);
       const tanHalfH = tanHalfV * camera.aspect;
 
       // Include rotation diagonal + levitation + orbital ring/shadow breathing room
-      const paddingFactor = size === 'hero' ? 1.38 : 1.46;
+      const paddingFactor = size === 'hero' ? 1.38 : 1.44;
       const effectiveW = Math.hypot(bounds.width, bounds.depth) * paddingFactor;
       const effectiveH = (bounds.height + 0.42) * paddingFactor;
 
@@ -185,7 +188,7 @@ export function ThreeDLogo({
       const distH = effectiveW / (2 * tanHalfH);
       const targetZ = Math.max(distV, distH, 4.6) + bounds.depth * 0.5;
 
-      camera.position.set(0, 0.04, targetZ);
+      camera.position.set(0, 0, targetZ);
       camera.lookAt(0, 0, 0);
     };
 
@@ -460,7 +463,7 @@ export function ThreeDLogo({
       className={`relative select-none ${
         size === 'hero'
           ? 'h-44 w-72 sm:h-52 sm:w-96'
-          : 'h-72 w-full max-w-xl sm:h-88'
+          : 'h-full w-full min-h-[220px] sm:min-h-[340px]'
       } ${className}`}
     />
   );

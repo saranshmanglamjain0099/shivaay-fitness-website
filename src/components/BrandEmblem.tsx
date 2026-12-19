@@ -37,7 +37,11 @@ export function BrandEmblem({
   }
 
   return (
-    <div className={`inline-flex flex-col items-center ${className}`}>
+    <div
+      className={`flex items-center justify-center ${
+        variant === 'pavilion' ? 'h-full w-full' : ''
+      } ${className}`}
+    >
       <ThreeDLogo
         logoUrl={activeLogoUrl}
         alt={gym.logo.alt}
